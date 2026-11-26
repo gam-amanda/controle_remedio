@@ -3,12 +3,14 @@ class Remedio {
   /// Identificador gerado pelo banco (nulo enquanto o remédio ainda não foi salvo).
   final dynamic id;
   final String nome;
+  final String nomeMedico;
   final String dosagem;
   final List<String> horarios;
   final DateTime dataInicio;
   final DateTime? dataFim;
   final String observacoes;
   final bool ativo;
+  
 
   /// Tipo de repetição: 'Não se repete', 'Uso contínuo' ou 'Cada X horas'.
   final String tipoRepeticao;
@@ -22,6 +24,7 @@ class Remedio {
     required this.dosagem,
     required this.horarios,
     required this.dataInicio,
+    required this.nomeMedico,
     this.dataFim,
     this.observacoes = '',
     this.ativo = true,
@@ -48,6 +51,7 @@ class Remedio {
     return Remedio(
       id: mapa['id'],
       nome: mapa['nome']?.toString() ?? 'Remédio',
+      nomeMedico: mapa['nome_medico']?.toString() ?? 'Nome do médico',
       dosagem: mapa['dosagem']?.toString() ?? '',
       horarios: horarios,
       dataInicio: DateTime.tryParse(mapa['data_inicio']?.toString() ?? '') ?? DateTime.now(),
@@ -71,6 +75,7 @@ class Remedio {
     return {
       'usuario_id': usuarioId,
       'nome': nome,
+      'nome_medico': nomeMedico,
       'dosagem': dosagem,
       'horarios': horarios,
       'data_inicio': _formatarDataIso(dataInicio),

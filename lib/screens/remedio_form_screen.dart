@@ -21,6 +21,7 @@ class _RemedioFormScreenState extends State<RemedioFormScreen> {
 
   // Controladores para capturar o texto digitado nos campos do formulário
   final _nomeController = TextEditingController();
+  final _nomeMedicoController = TextEditingController();
   final _dosagemQtdController = TextEditingController();
   final _horarioController = TextEditingController();
   final _intervaloHorasController = TextEditingController();
@@ -61,6 +62,7 @@ class _RemedioFormScreenState extends State<RemedioFormScreen> {
   /// Preenche o formulário com os dados de um remédio já cadastrado (modo de edição)
   void _preencherCampos(Remedio remedio) {
     _nomeController.text = remedio.nome;
+    _nomeMedicoController.text = remedio.nomeMedico;
     _horarioController.text = remedio.primeiroHorario;
     _observacoesController.text = remedio.observacoes;
     _dataInicio = remedio.dataInicio;
@@ -97,6 +99,7 @@ class _RemedioFormScreenState extends State<RemedioFormScreen> {
   void dispose() {
     // Libera os controladores da memória quando a tela for fechada para evitar vazamentos (memory leaks)
     _nomeController.dispose();
+    _nomeMedicoController.dispose();
     _dosagemQtdController.dispose();
     _horarioController.dispose();
     _intervaloHorasController.dispose();
@@ -174,6 +177,7 @@ class _RemedioFormScreenState extends State<RemedioFormScreen> {
       final remedio = Remedio(
         id: widget.remedio?.id,
         nome: _nomeController.text.trim(),
+        nomeMedico:_nomeMedicoController.text.trim(),
         dosagem: dosagemCompleta,
         horarios: [_horarioController.text.trim()],
         dataInicio: _dataInicio,
@@ -266,6 +270,26 @@ class _RemedioFormScreenState extends State<RemedioFormScreen> {
                         },
                       ),
                       const SizedBox(height: 16),
+
+                      CampoTexto(
+                      controller: _nomeMedicoController,
+                      label: 'Nome do Médico',
+                      icone: Icons.person_outline,
+                      validator: (valor) {
+                        final nome = valor?.trim() ?? '';
+
+                        if (nome.isEmpty) {
+                          return 'Informe o nome do médico.';
+                        }
+
+                        if (nome.length < 2) {
+                          return 'O nome deve ter pelo menos 2 caracteres.';
+                        }
+
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 16),
 
                       // Seção de Dosagem: Quantidade numérica + Dropdown de unidade lado a lado
                       Row(

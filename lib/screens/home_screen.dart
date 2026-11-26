@@ -128,7 +128,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                         ),
                         subtitle: Text(
-                          'Dosagem: ${remedio.dosagem} • Horário: ${remedio.primeiroHorario}\nInício: ${remedio.dataInicioTexto}',
+                          'Dosagem: ${remedio.dosagem} • Horário: ${remedio.primeiroHorario}\nDoutor(a): ${remedio.nomeMedico} \nInício: ${remedio.dataInicioTexto}',
                           style: const TextStyle(color: Colors.black54),
                         ),
                         isThreeLine: true,

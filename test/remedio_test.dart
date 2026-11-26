@@ -42,6 +42,7 @@ void main() {
       final remedio = Remedio(
         nome: 'Losartana',
         dosagem: '2 comprimido(s)',
+        nomeMedico: 'Doutora Amanda Dermato',
         horarios: const ['07:30'],
         dataInicio: DateTime(2026, 3, 9),
         dataFim: DateTime(2026, 3, 20),
@@ -64,6 +65,7 @@ void main() {
     test('toMap envia data_fim nula no uso contínuo', () {
       final remedio = Remedio(
         nome: 'Vitamina D',
+        nomeMedico: 'Dr Guilherme',
         dosagem: 'gotas',
         horarios: const ['09:00'],
         dataInicio: DateTime(2026, 5, 1),
