@@ -1,0 +1,81 @@
+name: CI/CD - Controle Remédio
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  ci:
+    name: CI - Qualidade e Testes (Flutter)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório controle_remedio
+        uses: actions/checkout@v6
+
+      - name: Configurar SDK do Flutter (channel stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Instalar dependências (flutter pub get)
+        run: flutter pub get
+
+      - name: Analisar código Dart/Flutter (lib/ e test/)
+        run: flutter analyze --no-fatal-infos
+
+      - name: Executar testes unitários (test/remedio_test.dart)
+        run: flutter test test/remedio_test.dart
+
+  cd:
+    name: CD - Build Web e Deploy no GitHub Pages
+    needs: ci
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout do repositório controle_remedio
+        uses: actions/checkout@v6
+
+      - name: Configurar SDK do Flutter (channel stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Instalar dependências (flutter pub get)
+        run: flutter pub get
+
+      - name: Gerar build Web de produção para /controle_remedio/
+        run: flutter build web --release --base-href "/controle_remedio/"
+
+      - name: Configurar GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Preparar artefato estático (build/web)
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/web
+
+      - name: Publicar aplicação no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
