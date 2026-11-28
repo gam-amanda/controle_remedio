@@ -93,8 +93,6 @@ class _RemedioFormScreenState extends State<RemedioFormScreen> {
     }
   }
 
-  bool _mesmoDia(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;
-
   @override
   void dispose() {
     // Libera os controladores da memória quando a tela for fechada para evitar vazamentos (memory leaks)
